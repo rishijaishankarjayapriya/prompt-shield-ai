@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-shield-ai"
+version = "1.0.0"
+description = "AI security gateway: layered injection/jailbreak/exfiltration detection, PII vault redaction, policy decisions, audit export"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Rishi Jaishankar Jayapriya" }]
+keywords = ["llm-security", "prompt-injection", "pii-redaction", "guardrails"]
+# Core is stdlib-only; the HTTP layer is an optional extra.
+dependencies = []
+
+[project.optional-dependencies]
+api = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6"]
+
+[project.scripts]
+prompt-shield = "prompt_shield.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prompt_shield = ["data/*.jsonl"]
